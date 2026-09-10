@@ -1,0 +1,10 @@
+{
+  "name": "Otizmli Birey İletişim Asistanı",
+  "short_name": "İletişim Asistanı",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "description": "Otizmli bireyler için kişiye özel konuşma tanıma sistemi",
+  "orientation": "portrait"
+}

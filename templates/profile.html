@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil Yönetimi</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 800px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 30px 60px rgba(15,23,42,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            padding: 28px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .form-box {
+            padding: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #334155;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 15px;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            opacity: 0.92;
+        }
+
+        .back-button {
+            background: #2563eb;
+        }
+
+        .back-button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            background: #ecfdf5;
+            color: #065f46;
+            padding: 14px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .footer {
+            padding: 18px;
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            background: #f8fafc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <h1>Refakatçi Profil Yönetimi</h1>
+            <p>Otizmli bireye ait temel bilgileri buradan düzenleyebilirsiniz.</p>
+            <div style="margin-top:15px;font-size:50px;">
+👤
+</div>
+        </div>
+
+        <div class="form-box">
+
+            {% if message %}
+            <div class="message">
+                {{ message }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+                <label>Ad Soyad</label>
+                <input type="text" name="ad_soyad" value="{{ profile.ad_soyad }}" placeholder="Ad Soyad" transition: all 0.3s ease;>
+
+                <label>Yaş</label>
+                <input type="text" name="yas" value="{{ profile.yas }}" placeholder="Yaş">
+
+                <label>Yakını / Refakatçi</label>
+                <input type="text" name="yakin" value="{{ profile.yakin }}" placeholder="Yakını">
+
+                <label>Acil İletişim</label>
+                <input type="text" name="telefon" value="{{ profile.telefon }}" placeholder="05xx xxx xx xx">
+
+                <label>İletişim Notu</label>
+                <textarea name="not" placeholder="İletişim notu">{{ profile.not }}</textarea>
+
+                <button type="submit">Profili Kaydet</button>
+            </form>
+
+            <a href="/">
+                <button type="button" class="back-button">Ana Sayfaya Dön</button>
+            </a>
+        </div>
+
+        <div class="footer">
+            Kişiye özel konuşma tanıma prototipi
+        </div>
+
+    </div>
+</body>
+</html>
