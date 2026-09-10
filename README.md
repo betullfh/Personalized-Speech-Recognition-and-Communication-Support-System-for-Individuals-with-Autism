@@ -263,4 +263,3 @@ Kocaeli Üniversitesi
 
 Yazılım Mühendisliği
 
-Bitirme Projesi
