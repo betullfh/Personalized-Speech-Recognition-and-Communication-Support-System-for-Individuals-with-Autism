@@ -1,54 +1,134 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Yönetimi</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+            background: #f3f7fb;
             min-height: 100vh;
+            padding: 0;
+            color: #172033;
+        }
+
+        /* ANA YERLEŞİM */
+
+        .page-layout {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
+            min-height: 100vh;
+        }
+
+        /* SOL MENÜ */
+
+        .sidebar {
+            width: 230px;
+            min-width: 230px;
+            background: linear-gradient(180deg, #0f172a, #111827);
+            color: white;
+            padding: 24px 18px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .menu a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 11px 14px;
+            border-radius: 11px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        /* SAĞ İÇERİK */
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .topbar {
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            margin: 0 0 10px;
+            font-size: 28px;
+            color: #172033;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .back-button {
+            display: inline-block;
+            text-align: center;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 10px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .back-button:hover {
+            background: #c7d2fe;
         }
 
         .container {
-            width: 95%;
-            max-width: 800px;
-            background: white;
-            border-radius: 28px;
-            box-shadow: 0 30px 60px rgba(15,23,42,0.15);
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: white;
-            padding: 28px;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 30px;
-        }
-
-        .header p {
-            margin: 8px 0 0;
-            font-size: 16px;
-            opacity: 0.95;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .form-box {
-            padding: 24px;
+            padding: 28px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+        }
+
+        .section-title {
+            color: #1e293b;
+            margin: 10px 0 22px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         label {
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 7px;
             color: #334155;
             font-weight: bold;
             font-size: 14px;
@@ -62,12 +142,17 @@
             border: 1px solid #cbd5e1;
             border-radius: 12px;
             font-size: 15px;
-            box-sizing: border-box;
             font-family: Arial, sans-serif;
         }
 
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+        }
+
         textarea {
-            min-height: 120px;
+            min-height: 110px;
             resize: vertical;
         }
 
@@ -75,10 +160,10 @@
             width: 100%;
             padding: 15px;
             border: none;
-            border-radius: 16px;
+            border-radius: 14px;
             background: linear-gradient(135deg, #2563eb, #7c3aed);
             color: white;
-            font-size: 17px;
+            font-size: 16px;
             cursor: pointer;
             font-weight: bold;
             margin-top: 8px;
@@ -88,12 +173,9 @@
             opacity: 0.92;
         }
 
-        .back-button {
-            background: #2563eb;
-        }
-
-        .back-button:hover {
-            background: #1d4ed8;
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
         }
 
         .message {
@@ -106,67 +188,1680 @@
             font-weight: bold;
         }
 
-        a {
-            text-decoration: none;
+        .word-section {
+            margin-top: 38px;
+        }
+
+        .word-description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .word-list-toggle {
+            width: 100%;
+            padding: 19px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .new-word-toggle {
+            margin-top: 12px;
+            background: linear-gradient(135deg, #059669, #0d9488);
+            justify-content: center;
+        }
+
+        .word-list-container {
+            margin-top: 15px;
+        }
+
+        .word-list-container[hidden] {
+            display: none !important;
+        }
+
+        .word-item {
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .word-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 18px;
+        }
+
+        .word-name {
+            color: #4338ca;
+            font-size: 17px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .word-action {
+            width: auto;
+            min-width: 105px;
+            padding: 10px 16px;
+            margin: 0;
+            border-radius: 10px;
+            font-size: 13px;
+            background: #4f46e5;
+            flex-shrink: 0;
+        }
+
+        .word-form-container {
+            display: none;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .word-form-container.open {
+            display: block;
+        }
+
+        .word-form-container textarea {
+            background: #f8fafc;
+        }
+
+        .save-word-button {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        }
+
+        .new-word-panel {
+            display: none;
+            margin-top: 12px;
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            background: #f8fafc;
+        }
+
+        .new-word-panel.open {
+            display: block;
+        }
+
+        .new-word-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .new-word-options button {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .guide-button {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .record-button {
+            background: #0d9488;
+            color: white;
+        }
+
+        .guide-content {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            line-height: 1.6;
+        }
+
+        .guide-content h4 {
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .guide-step {
+            padding: 14px;
+            margin: 12px 0;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #6366f1;
+        }
+
+        .guide-step ul {
+            padding-left: 22px;
+        }
+
+        .guide-step li {
+            margin-bottom: 6px;
+        }
+
+        .warning-box {
+            background: #fff7ed;
+            padding: 14px;
+            border-radius: 10px;
+            margin-top: 15px;
+            color: #9a3412;
+        }
+
+        .recording-placeholder {
+            display: none;
+            margin-top: 20px;
+            padding: 22px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .recording-placeholder h3 {
+            margin-top: 0;
+            color: #1e293b;
+        }
+
+        .recording-placeholder input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin: 10px 0 18px;
+            font-size: 15px;
+        }
+
+        .recording-placeholder input:disabled {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .recording-progress {
+            margin: 15px 0 22px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: #475569;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #059669, #2dd4bf);
+            border-radius: 20px;
+            transition: width .25s ease;
+        }
+
+        .recording-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .recording-card {
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            background: #f8fafc;
+            transition: border-color .2s, background .2s;
+        }
+
+        .recording-card.recording {
+            border-color: #f87171;
+            background: #fff7f7;
+        }
+
+        .recording-card.approved {
+            border-color: #86efac;
+            background: #f0fdf4;
+        }
+
+        .recording-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .recording-card-title {
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .recording-badge {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #e2e8f0;
+            color: #475569;
+            white-space: nowrap;
+        }
+
+        .recording-card.recording .recording-badge {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .recording-card.approved .recording-badge {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .recording-main {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .recording-circle {
+            width: 54px;
+            height: 54px;
+            min-width: 54px;
+            border: none;
+            border-radius: 50%;
+            background: #dc2626;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            cursor: pointer;
+            margin: 0;
+            padding: 0;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, .2);
+        }
+
+        .recording-circle:hover {
+            background: #b91c1c;
+            opacity: 1;
+        }
+
+        .recording-circle:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .wave-area {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .wave-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .waveform {
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            overflow: hidden;
+        }
+
+        .wave-bar {
+            width: 4px;
+            min-width: 3px;
+            height: 5px;
+            border-radius: 5px;
+            background: #94a3b8;
+            transition: height .08s ease;
+        }
+
+        .recording-card.recording .wave-bar {
+            background: #ef4444;
+        }
+
+        .recording-card.approved .wave-bar {
+            background: #16a34a;
+        }
+
+        .recording-timer {
+            font-size: 13px;
+            font-weight: bold;
+            color: #475569;
+            min-width: 42px;
+            text-align: right;
+        }
+
+        .recording-card audio {
+            width: 100%;
+            margin-top: 14px;
+            height: 38px;
+        }
+
+        .recording-card-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 13px;
+        }
+
+        .recording-card-actions button {
+            flex: 1;
+            margin: 0;
+            padding: 11px;
+            font-size: 13px;
+            border-radius: 10px;
+        }
+
+        .approve-recording {
+            background: #059669;
+        }
+
+        .delete-recording {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .recording-help {
+            margin-top: 16px;
+            padding: 13px;
+            background: #eff6ff;
+            color: #1e40af;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .recording-complete {
+            display: none;
+            margin-top: 16px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .empty-message {
+            background: #f1f5f9;
+            padding: 18px;
+            border-radius: 14px;
+            color: #64748b;
         }
 
         .footer {
-            padding: 18px;
+            padding: 22px 10px;
             text-align: center;
             font-size: 13px;
             color: #94a3b8;
-            background: #f8fafc;
+        }
+
+        /* TABLET VE TELEFON */
+
+        @media (max-width: 900px) {
+            .page-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+                padding: 20px;
+            }
+
+            .logo {
+                margin-bottom: 18px;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-content {
+                padding: 12px;
+            }
+
+            .topbar h1 {
+                font-size: 24px;
+            }
+
+            .form-box {
+                padding: 20px;
+            }
+
+            .word-row {
+                padding: 13px;
+            }
+
+            .word-name {
+                font-size: 15px;
+            }
+
+            .word-action {
+                min-width: 90px;
+                padding: 9px 12px;
+            }
+
+            .new-word-options {
+                flex-direction: column;
+            }
+
+            .recording-placeholder {
+                padding: 15px;
+            }
+
+            .recording-card {
+                padding: 13px;
+            }
+
+            .recording-circle {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+            }
+
+            .waveform {
+                gap: 2px;
+            }
+
+            .wave-bar {
+                width: 3px;
+                min-width: 2px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="container">
 
-        <div class="header">
-            <h1>Refakatçi Profil Yönetimi</h1>
-            <p>Otizmli bireye ait temel bilgileri buradan düzenleyebilirsiniz.</p>
-            <div style="margin-top:15px;font-size:50px;">
-👤
-</div>
+<div class="page-layout">
+
+    <!-- SOL MENÜ -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Otizmli Birey<br>
+            İletişim Asistanı
         </div>
 
-        <div class="form-box">
+        <div class="menu">
+            <a href="/">Ana Sayfa</a>
+            <a href="/profile" class="active">Profil Bilgileri</a>
+            <a href="/#tahmin-sistemi">Tahmin Sistemi</a>
+            <a href="/about">Hakkında</a>
+        </div>
 
-            {% if message %}
-            <div class="message">
-                {{ message }}
-            </div>
-            {% endif %}
+    </aside>
 
-            <form method="POST">
-                <label>Ad Soyad</label>
-                <input type="text" name="ad_soyad" value="{{ profile.ad_soyad }}" placeholder="Ad Soyad" transition: all 0.3s ease;>
+    <!-- SAĞ İÇERİK -->
 
-                <label>Yaş</label>
-                <input type="text" name="yas" value="{{ profile.yas }}" placeholder="Yaş">
+    <main class="main-content">
 
-                <label>Yakını / Refakatçi</label>
-                <input type="text" name="yakin" value="{{ profile.yakin }}" placeholder="Yakını">
+        <div class="topbar">
 
-                <label>Acil İletişim</label>
-                <input type="text" name="telefon" value="{{ profile.telefon }}" placeholder="05xx xxx xx xx">
-
-                <label>İletişim Notu</label>
-                <textarea name="not" placeholder="İletişim notu">{{ profile.not }}</textarea>
-
-                <button type="submit">Profili Kaydet</button>
-            </form>
-
-            <a href="/">
-                <button type="button" class="back-button">Ana Sayfaya Dön</button>
+            <a href="/" class="back-button">
+                ← Ana Sayfaya Dön
             </a>
+
+            <h1>Refakatçi Profil Yönetimi</h1>
+
+            <p>
+                Bireyin bilgilerini ve kişiye özel kelime anlamlarını yönetin.
+            </p>
+
+        </div>
+
+        <div class="container">
+
+            <div class="form-box">
+
+                {% if message %}
+                <div class="message">
+                    {{ message }}
+                </div>
+                {% endif %}
+
+                <!-- BİREY BİLGİLERİ -->
+
+                <h2 class="section-title">Birey Bilgileri</h2>
+
+                <form method="POST">
+
+                    <label>Ad Soyad</label>
+                    <input type="text" name="ad_soyad"
+                           value="{{ profile.ad_soyad }}"
+                           placeholder="Ad Soyad">
+
+                    <label>Yaş</label>
+                    <input type="text" name="yas"
+                           value="{{ profile.yas }}"
+                           placeholder="Yaş">
+
+                    <label>Yakını / Refakatçi</label>
+                    <input type="text" name="yakin"
+                           value="{{ profile.yakin }}"
+                           placeholder="Yakını">
+
+                    <label>Acil İletişim</label>
+                    <input type="text" name="telefon"
+                           value="{{ profile.telefon }}"
+                           placeholder="05xx xxx xx xx">
+
+                    <label>İletişim Notu</label>
+                    <textarea name="not"
+                              placeholder="İletişim notu">{{ profile.not }}</textarea>
+
+                    <button type="submit" name="save_profile">
+                        Profil Bilgilerini Kaydet
+                    </button>
+
+                </form>
+
+                <!-- KİŞİYE ÖZEL KELİME YÖNETİMİ -->
+
+                <div class="word-section">
+
+                    <h2 class="section-title">Kişiye Özel Kelime Yönetimi</h2>
+
+                    <p class="word-description">
+                        Kayıtlı kelimeleri görüntüleyebilir ve her kelime için
+                        ayrı kişisel açıklama ve olası anlamlar ekleyebilirsiniz.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="word-list-toggle"
+                        id="wordListToggle"
+                        aria-expanded="false"
+                        aria-controls="wordListContainer">
+
+                        <span>Kayıtlı Kelimeler ({{ words|length }})</span>
+                        <span id="wordListArrow">▼</span>
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="word-list-toggle new-word-toggle"
+                        onclick="toggleNewWordForm()">
+
+                        + Yeni Kelime Ekle
+
+                    </button>
+
+                    <!-- YENİ KELİME PANELİ -->
+
+                    <div id="newWordForm" class="new-word-panel">
+
+                        <h3>Yeni Kelime Ekle</h3>
+
+                        <p>Yeni kelime eklemek için bir işlem seçin.</p>
+
+                        <div class="new-word-options">
+
+                            <button
+                                type="button"
+                                class="guide-button"
+                                onclick="showWordGuide()">
+
+                                💡 Nasıl Eklerim?
+
+                            </button>
+
+                            <button
+                                type="button"
+                                class="record-button"
+                                onclick="showWordRecording()">
+
+                                🎙️ Kayda Başla
+
+                            </button>
+
+                        </div>
+
+                        <!-- REHBER -->
+
+                        <div id="wordGuide" class="guide-content">
+
+                            <h3>💡 Yeni Kelime Nasıl Eklenir?</h3>
+
+                            <p>
+                                Sisteme yeni bir kelime öğretmek için o kelimeye
+                                ait ses kayıtları oluşturulmalıdır. Bu kayıtlar,
+                                sistemin kişinin kendine özgü konuşma biçimini
+                                öğrenmesine yardımcı olur.
+                            </p>
+
+                            <div class="guide-step">
+                                <h4>1. Kayıt Ortamını Hazırlayın</h4>
+                                <ul>
+                                    <li>Mümkün olduğunca sessiz bir oda seçin.</li>
+                                    <li>Televizyon, müzik ve diğer ses kaynaklarını kapatın.</li>
+                                    <li>Kayıt sırasında başka kişilerin konuşmamasına dikkat edin.</li>
+                                    <li>Telefonu veya mikrofonu konuşan kişiye çok uzak tutmayın.</li>
+                                    <li>Her kayıtta mikrofonun konumunu mümkün olduğunca aynı tutun.</li>
+                                </ul>
+                            </div>
+
+                            <div class="guide-step">
+                                <h4>2. Eklenecek Kelimeyi Belirleyin</h4>
+                                <ul>
+                                    <li>Öğretmek istediğiniz kelimeyi girin.</li>
+                                    <li>Örneğin: Anne, su, yemek, tuvalet veya acıyor.</li>
+                                    <li>Kişinin kelimeyi doğal olarak nasıl söylediğini esas alın.</li>
+                                    <li>Kelimeyi doğru telaffuz etmesi için zorlamayın.</li>
+                                </ul>
+                            </div>
+
+                            <div class="guide-step">
+                                <h4>3. Ses Kayıtlarını Alın</h4>
+                                <ul>
+                                    <li>Her kelime için 15 ayrı kayıt alınması önerilir.</li>
+                                    <li>Her kayıt kısa olmalı ve mümkünse yalnızca hedef kelimeyi içermelidir.</li>
+                                    <li>Kelime söylendikten sonra kayıt durdurulmalıdır.</li>
+                                    <li>Her tekrar ayrı bir kayıt olarak tutulacaktır.</li>
+                                    <li>Kişi yorulursa ara verin. Kayıtlar tek seferde tamamlanmak zorunda değildir.</li>
+                                </ul>
+                            </div>
+
+                            <div class="guide-step">
+                                <h4>4. Kayıtları Kontrol Edin</h4>
+                                <p>Her kaydı tamamladıktan sonra dinleyerek kontrol edin.</p>
+                                <ul>
+                                    <li>Ses anlaşılabiliyor mu?</li>
+                                    <li>Kayıt çok kısa veya kesilmiş mi?</li>
+                                    <li>Arka planda rahatsız edici bir ses var mı?</li>
+                                    <li>Yanlışlıkla başka bir kelime söylenmiş mi?</li>
+                                </ul>
+                                <p>Bu sorunlardan biri varsa kaydı tekrar alın.</p>
+                            </div>
+
+                            <div class="guide-step">
+                                <h4>5. Kayıtları Onaylayın</h4>
+                                <ul>
+                                    <li>Tüm kayıtları tek tek kontrol edin.</li>
+                                    <li>Uygun olmayan kayıtları tekrar alın.</li>
+                                    <li>Uygun kayıtları onaylayın.</li>
+                                </ul>
+                            </div>
+
+                            <div class="guide-step">
+                                <h4>6. Modelin Eğitilmesi</h4>
+                                <p>
+                                    İlerleyen aşamada onaylanan kayıtlar veri setine
+                                    aktarılabilir. Ardından konuşma tanıma modeli
+                                    yeniden eğitilebilir.
+                                </p>
+                            </div>
+
+                            <div class="warning-box">
+                                <strong>⚠️ Önemli Hatırlatma</strong>
+                                <p>
+                                    Ses kayıtlarını doğal konuşma sırasında alın.
+                                    Kişiyi tekrar etmeye zorlamayın. Gürültülü veya
+                                    kalitesiz kayıtlar modelin öğrenmesini olumsuz etkileyebilir.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <!-- 15 AYRI SES KAYIT EKRANI -->
+
+                        <div id="wordRecording" class="recording-placeholder">
+
+                            <h3>🎙️ Yeni Kelime Ses Kayıtları</h3>
+
+                            <label>Öğretilecek Kelime</label>
+
+                            <input
+                                type="text"
+                                id="newWordInput"
+                                placeholder="Örneğin: su, anne, yemek"
+                                autocomplete="off">
+
+                            <div class="recording-progress">
+
+                                <div class="progress-info">
+                                    <span>Onaylanan kayıtlar</span>
+                                    <span id="approvedCount">0 / 15</span>
+                                </div>
+
+                                <div class="progress-track">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+
+                            </div>
+
+                            <div id="recordingList" class="recording-list"></div>
+
+                            <div class="recording-complete" id="recordingComplete">
+                                ✓ 15 kaydın tamamı onaylandı!
+                            </div>
+
+                            <div class="recording-help">
+                                <strong>Bilgi:</strong>
+                                Her kayıt ayrı ayrı alınır. Kaydı durdurduktan sonra
+                                dinleyebilir, onaylayabilir veya silebilirsiniz.
+                                Kayıtlar şimdilik yalnızca sayfa açıkken bellekte tutulur.
+                                Sayfayı yenilediğinizde silinir.
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- KAYITLI KELİMELER LİSTESİ -->
+
+                    <div class="word-list-container" id="wordListContainer" hidden>
+
+                        {% for word in words %}
+
+                        {% set current_data = word_data.get(word, {}) %}
+                        {% set has_note = current_data.get('personal_note', '') or current_data.get('context_suggestions', []) %}
+
+                        <div class="word-item">
+
+                            <div class="word-row">
+
+                                <div class="word-name">
+                                    {{ word }}
+                                </div>
+
+                                <button
+                                    type="button"
+                                    class="word-action"
+                                    data-has-note="{{ 'true' if has_note else 'false' }}"
+                                    onclick="toggleWordForm(this)">
+
+                                    {{ 'Düzenle' if has_note else 'Not Ekle' }}
+
+                                </button>
+
+                            </div>
+
+                            <div class="word-form-container">
+
+                                <form method="POST"
+                                      action="{{ url_for('save_word_data') }}">
+
+                                    <input type="hidden"
+                                           name="word"
+                                           value="{{ word }}">
+
+                                    <label>Kişisel Açıklama</label>
+
+                                    <textarea
+                                        name="personal_note"
+                                        placeholder="Bu kelimeyi hangi durumlarda söylüyor?">{{ current_data.get('personal_note', '') }}</textarea>
+
+                                    <label>Olası Anlamlar ve Bağlam Önerileri</label>
+
+                                    <textarea
+                                        name="context_suggestions"
+                                        placeholder="Her olası anlamı ayrı satıra yazın.">{{ current_data.get('context_suggestions', []) | join('\n') }}</textarea>
+
+                                    <button type="submit" class="save-word-button">
+                                        {{ word }} Bilgilerini Kaydet
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% if not words %}
+                    <div class="empty-message">
+                        Henüz kayıtlı kelime bulunmuyor.
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
         </div>
 
         <div class="footer">
-            Kişiye özel konuşma tanıma prototipi
+            Kişiye özel konuşma tanıma uygulaması
         </div>
 
-    </div>
+    </main>
+
+</div>
+
+
+<script>
+
+    // KAYITLI KELİMELER LİSTESİ
+
+    const wordListToggle = document.getElementById("wordListToggle");
+    const wordListContainer = document.getElementById("wordListContainer");
+    const wordListArrow = document.getElementById("wordListArrow");
+
+    if (wordListToggle && wordListContainer) {
+        wordListToggle.addEventListener("click", function () {
+
+            const isOpen = !wordListContainer.hidden;
+
+            wordListContainer.hidden = isOpen;
+
+            wordListToggle.setAttribute("aria-expanded", String(!isOpen));
+
+            wordListArrow.textContent = isOpen ? "▼" : "▲";
+        });
+    }
+
+
+    // KELİME NOT FORMU
+
+    function toggleWordForm(button) {
+
+        const wordItem = button.closest(".word-item");
+
+        const formContainer =
+            wordItem.querySelector(".word-form-container");
+
+        const isOpen = formContainer.classList.contains("open");
+
+        formContainer.classList.toggle("open", !isOpen);
+
+        button.textContent = isOpen
+            ? (button.dataset.hasNote === "true" ? "Düzenle" : "Not Ekle")
+            : "Kapat";
+    }
+
+
+    // YENİ KELİME PANELİ
+
+    function toggleNewWordForm() {
+
+        const form = document.getElementById("newWordForm");
+
+        form.classList.toggle("open");
+
+        document.getElementById("wordGuide").style.display = "none";
+
+        document.getElementById("wordRecording").style.display = "none";
+    }
+
+    function showWordGuide() {
+
+        document.getElementById("wordGuide").style.display = "block";
+
+        document.getElementById("wordRecording").style.display = "none";
+    }
+
+    function showWordRecording() {
+
+        document.getElementById("wordRecording").style.display = "block";
+
+        document.getElementById("wordGuide").style.display = "none";
+    }
+
+
+    // 15 AYRI SES KAYDI
+
+    const TOTAL_RECORDINGS = 15;
+
+    const recordingList = document.getElementById("recordingList");
+
+    const wordInput = document.getElementById("newWordInput");
+
+    const approvedCount = document.getElementById("approvedCount");
+
+    const progressFill = document.getElementById("progressFill");
+
+    const recordingComplete =
+        document.getElementById("recordingComplete");
+
+    const recordings = Array.from(
+        { length: TOTAL_RECORDINGS },
+        () => ({
+            blob: null,
+            url: null,
+            approved: false
+        })
+    );
+
+    let activeRecorder = null;
+    let activeStream = null;
+    let activeAudioContext = null;
+    let activeAnimation = null;
+    let activeTimer = null;
+    let activeIndex = null;
+    let recordingStartTime = 0;
+    let lockedWord = "";
+
+
+    const recordingElements = [];
+
+
+    // KAYIT KARTLARINI OLUŞTUR
+
+    function createRecordingCards() {
+
+        for (let i = 0; i < TOTAL_RECORDINGS; i++) {
+
+            const card = document.createElement("div");
+
+            card.className = "recording-card";
+
+            card.innerHTML = `
+
+                <div class="recording-card-header">
+
+                    <span class="recording-card-title">
+                        Kayıt ${i + 1}
+                    </span>
+
+                    <span class="recording-badge">
+                        Bekliyor
+                    </span>
+
+                </div>
+
+                <div class="recording-main">
+
+                    <button
+                        type="button"
+                        class="recording-circle"
+                        aria-label="Kaydı başlat veya durdur"
+                        title="Kayda başla">
+
+                        ●
+
+                    </button>
+
+                    <div class="wave-area">
+
+                        <div class="wave-top">
+
+                            <span class="wave-label">
+                                Ses dalgası
+                            </span>
+
+                            <span class="recording-timer">
+                                00:00
+                            </span>
+
+                        </div>
+
+                        <div class="waveform">
+
+                            ${Array.from(
+                                { length: 23 },
+                                () => '<span class="wave-bar"></span>'
+                            ).join("")}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <audio controls hidden></audio>
+
+                <div class="recording-card-actions" hidden>
+
+                    <button
+                        type="button"
+                        class="approve-recording">
+
+                        ✓ Onayla
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="delete-recording">
+
+                        Sil
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            recordingList.appendChild(card);
+
+
+            const elements = {
+
+                card: card,
+
+                badge: card.querySelector(".recording-badge"),
+
+                circle: card.querySelector(".recording-circle"),
+
+                timer: card.querySelector(".recording-timer"),
+
+                bars: card.querySelectorAll(".wave-bar"),
+
+                audio: card.querySelector("audio"),
+
+                actions: card.querySelector(".recording-card-actions"),
+
+                approve: card.querySelector(".approve-recording"),
+
+                delete: card.querySelector(".delete-recording"),
+
+                waveLabel: card.querySelector(".wave-label")
+
+            };
+
+
+            recordingElements.push(elements);
+
+
+            elements.circle.addEventListener("click", function () {
+
+                if (activeIndex === i) {
+
+                    stopRecording();
+
+                } else {
+
+                    startRecording(i);
+
+                }
+
+            });
+
+
+            elements.approve.addEventListener("click", function () {
+
+                approveRecording(i);
+
+            });
+
+
+            elements.delete.addEventListener("click", function () {
+
+                deleteRecording(i);
+
+            });
+
+        }
+
+    }
+
+
+    createRecordingCards();
+
+
+    // İLERLEME GÖSTERGESİ
+
+    function updateProgress() {
+
+        const count = recordings.filter(
+            item => item.approved
+        ).length;
+
+        approvedCount.textContent =
+            count + " / " + TOTAL_RECORDINGS;
+
+        progressFill.style.width =
+            (count / TOTAL_RECORDINGS * 100) + "%";
+
+        recordingComplete.style.display =
+            count === TOTAL_RECORDINGS ? "block" : "none";
+    }
+
+
+    // SÜRE GÖSTERGESİ
+
+    function updateTimer() {
+
+        if (activeIndex === null) return;
+
+        const elapsed = Math.floor(
+            (Date.now() - recordingStartTime) / 1000
+        );
+
+        const minutes = Math.floor(elapsed / 60);
+
+        const seconds = elapsed % 60;
+
+        recordingElements[activeIndex].timer.textContent =
+
+            String(minutes).padStart(2, "0") + ":" +
+
+            String(seconds).padStart(2, "0");
+    }
+
+
+    // SES DALGASI ANİMASYONU
+
+    function animateWaveform(analyser, index) {
+
+        const elements = recordingElements[index];
+
+        const data = new Uint8Array(
+            analyser.frequencyBinCount
+        );
+
+
+        function draw() {
+
+            if (
+                activeIndex !== index ||
+                !activeRecorder ||
+                activeRecorder.state !== "recording"
+            ) {
+                return;
+            }
+
+            analyser.getByteFrequencyData(data);
+
+            elements.bars.forEach((bar, i) => {
+
+                const value = data[i * 2] || 0;
+
+                const height = 5 + (value / 255) * 32;
+
+                bar.style.height = height + "px";
+
+            });
+
+            activeAnimation = requestAnimationFrame(draw);
+
+        }
+
+        draw();
+    }
+
+
+    // DİĞER KAYIT BUTONLARINI KİLİTLE
+
+    function updateRecordButtons() {
+
+        recordingElements.forEach((elements, index) => {
+
+            if (
+                activeIndex !== null &&
+                index !== activeIndex
+            ) {
+
+                elements.circle.disabled = true;
+
+            } else {
+
+                elements.circle.disabled = false;
+
+            }
+
+        });
+
+    }
+
+
+    // KAYDI BAŞLAT
+
+    async function startRecording(index) {
+
+        const word = wordInput.value.trim();
+
+        if (!word) {
+
+            alert("Önce öğretilecek kelimeyi yazmalısınız.");
+
+            wordInput.focus();
+
+            return;
+        }
+
+        if (lockedWord && word !== lockedWord) {
+
+            alert("Mevcut kayıtlar aynı kelimeye ait olmalıdır.");
+
+            wordInput.value = lockedWord;
+
+            return;
+        }
+
+        if (recordings[index].approved) {
+
+            alert("Bu kayıt zaten onaylandı.");
+
+            return;
+        }
+
+        if (recordings[index].blob) {
+
+            alert(
+                "Bu kaydın henüz onaylanmamış bir sesi var. Önce onaylayın veya silin."
+            );
+
+            return;
+        }
+
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
+
+            alert(
+                "Mikrofon erişimi kullanılamıyor. Sayfayı güvenli bağlantı veya localhost üzerinden açın."
+            );
+
+            return;
+        }
+
+        if (!window.MediaRecorder) {
+
+            alert("Tarayıcınız ses kaydını desteklemiyor.");
+
+            return;
+        }
+
+
+        try {
+
+            if (!lockedWord) {
+
+                lockedWord = word;
+
+                wordInput.disabled = true;
+
+            }
+
+            activeIndex = index;
+
+            const elements = recordingElements[index];
+
+            elements.card.classList.add("recording");
+
+            elements.badge.textContent = "Kayıt yapılıyor";
+
+            elements.circle.textContent = "■";
+
+            elements.circle.title = "Kaydı durdur";
+
+            elements.timer.textContent = "00:00";
+
+            elements.waveLabel.textContent = "Dinleniyor...";
+
+            updateRecordButtons();
+
+
+            activeStream = await navigator.mediaDevices.getUserMedia({
+
+                audio: true
+
+            });
+
+
+            const options = {};
+
+            if (
+                MediaRecorder.isTypeSupported(
+                    "audio/webm;codecs=opus"
+                )
+            ) {
+
+                options.mimeType = "audio/webm;codecs=opus";
+
+            }
+
+
+            activeRecorder = new MediaRecorder(
+                activeStream,
+                options
+            );
+
+
+            const chunks = [];
+
+
+            activeRecorder.ondataavailable = function (event) {
+
+                if (event.data && event.data.size > 0) {
+
+                    chunks.push(event.data);
+
+                }
+
+            };
+
+
+            activeRecorder.onstop = function () {
+
+                const blob = new Blob(chunks, {
+
+                    type: activeRecorder.mimeType || "audio/webm"
+
+                });
+
+
+                if (blob.size > 0) {
+
+                    const item = recordings[index];
+
+                    item.blob = blob;
+
+                    item.url = URL.createObjectURL(blob);
+
+
+                    elements.audio.src = item.url;
+
+                    elements.audio.hidden = false;
+
+                    elements.actions.hidden = false;
+
+                    elements.badge.textContent = "Kontrol bekliyor";
+
+                    elements.waveLabel.textContent = "Kayıt tamamlandı";
+
+                } else {
+
+                    elements.badge.textContent = "Tekrar kaydedin";
+
+                    elements.waveLabel.textContent = "Ses alınamadı";
+
+                }
+
+
+                cleanupRecording();
+
+            };
+
+
+            activeRecorder.onerror = function (event) {
+
+                console.error("Ses kayıt hatası:", event.error);
+
+            };
+
+
+            activeRecorder.start();
+
+
+            recordingStartTime = Date.now();
+
+            updateTimer();
+
+            activeTimer = setInterval(updateTimer, 250);
+
+
+            if (
+                window.AudioContext ||
+                window.webkitAudioContext
+            ) {
+
+                const AudioContextClass =
+                    window.AudioContext ||
+                    window.webkitAudioContext;
+
+                activeAudioContext = new AudioContextClass();
+
+                const source =
+                    activeAudioContext.createMediaStreamSource(
+                        activeStream
+                    );
+
+                const analyser =
+                    activeAudioContext.createAnalyser();
+
+                analyser.fftSize = 128;
+
+                analyser.smoothingTimeConstant = 0.75;
+
+                source.connect(analyser);
+
+                animateWaveform(analyser, index);
+
+            }
+
+
+        } catch (error) {
+
+            console.error("Kayıt hatası:", error);
+
+            alert(
+                "Mikrofon başlatılamadı: " +
+                error.name + " - " + error.message
+            );
+
+            cleanupRecording();
+
+            const elements = recordingElements[index];
+
+            elements.card.classList.remove("recording");
+
+            elements.badge.textContent = "Bekliyor";
+
+            elements.circle.textContent = "●";
+
+            elements.waveLabel.textContent = "Ses dalgası";
+
+        }
+
+    }
+
+
+    // KAYDI DURDUR
+
+    function stopRecording() {
+
+        if (
+            !activeRecorder ||
+            activeRecorder.state !== "recording"
+        ) {
+
+            return;
+
+        }
+
+        const index = activeIndex;
+
+        if (activeTimer) {
+
+            clearInterval(activeTimer);
+
+            activeTimer = null;
+
+        }
+
+        updateTimer();
+
+        recordingElements[index].circle.disabled = true;
+
+        activeRecorder.stop();
+
+    }
+
+
+    // KAYIT SONRASI TEMİZLİK
+
+    function cleanupRecording() {
+
+        if (activeTimer) {
+
+            clearInterval(activeTimer);
+
+            activeTimer = null;
+
+        }
+
+        if (activeAnimation) {
+
+            cancelAnimationFrame(activeAnimation);
+
+            activeAnimation = null;
+
+        }
+
+        if (activeStream) {
+
+            activeStream.getTracks().forEach(
+                track => track.stop()
+            );
+
+            activeStream = null;
+
+        }
+
+        if (activeAudioContext) {
+
+            activeAudioContext.close().catch(() => {});
+
+            activeAudioContext = null;
+
+        }
+
+        if (activeIndex !== null) {
+
+            const elements = recordingElements[activeIndex];
+
+            elements.circle.disabled = false;
+
+            elements.card.classList.remove("recording");
+
+            if (recordings[activeIndex].blob) {
+
+                elements.badge.textContent = "Kontrol bekliyor";
+
+            }
+
+            elements.circle.textContent = "●";
+
+            elements.circle.title = "Kayda başla";
+
+        }
+
+        activeRecorder = null;
+
+        activeIndex = null;
+
+        updateRecordButtons();
+
+    }
+
+
+    // KAYDI ONAYLA
+
+    function approveRecording(index) {
+
+        const item = recordings[index];
+
+        const elements = recordingElements[index];
+
+        if (!item.blob) {
+
+            alert("Önce bu kayıt için ses kaydetmelisiniz.");
+
+            return;
+
+        }
+
+        item.approved = true;
+
+        elements.card.classList.add("approved");
+
+        elements.badge.textContent = "Onaylandı";
+
+        elements.actions.hidden = true;
+
+        elements.circle.disabled = true;
+
+        updateProgress();
+
+    }
+
+
+    // KAYDI SİL
+
+    function deleteRecording(index) {
+
+        const item = recordings[index];
+
+        const elements = recordingElements[index];
+
+        if (activeIndex === index) {
+
+            stopRecording();
+
+            return;
+
+        }
+
+        if (item.url) {
+
+            URL.revokeObjectURL(item.url);
+
+        }
+
+        item.blob = null;
+
+        item.url = null;
+
+        item.approved = false;
+
+
+        elements.audio.pause();
+
+        elements.audio.removeAttribute("src");
+
+        elements.audio.load();
+
+        elements.audio.hidden = true;
+
+        elements.actions.hidden = true;
+
+        elements.card.classList.remove("approved", "recording");
+
+        elements.badge.textContent = "Bekliyor";
+
+        elements.timer.textContent = "00:00";
+
+        elements.circle.textContent = "●";
+
+        elements.circle.disabled = false;
+
+        elements.waveLabel.textContent = "Ses dalgası";
+
+
+        elements.bars.forEach(bar => {
+
+            bar.style.height = "5px";
+
+        });
+
+
+        updateProgress();
+
+    }
+
+
+    updateProgress();
+
+</script>
+
 </body>
 </html>
