@@ -1,680 +1,738 @@
 
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otizmli Birey İletişim Asistanı</title>
+{% extends "base.html" %}
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+{% block title %}Ana Sayfa - Otizmli Birey İletişim Asistanı{% endblock %}
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f7fb;
-            color: #172033;
-        }
+{% block extra_css %}
+<style>
+    .topbar {
+        display: flex;
+        align-items: center;
+        margin-bottom: 28px;
+    }
 
-        .layout {
-            display: flex;
-            min-height: 100vh;
-        }
+    .person-heading {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
 
-       
-.sidebar {
-    width: 230px;
-    background: linear-gradient(180deg, #0f172a, #111827);
-    color: white;
-    padding: 24px 18px;
-    flex-shrink: 0;
-}
+    .person-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #eef2ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+    }
 
-.logo {
-    font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 30px;
-}
+    .person-heading h1 {
+        margin: 0;
+        font-size: 26px;
+    }
 
-.menu a {
-    display: block;
-    color: #cbd5e1;
-    text-decoration: none;
-    padding: 11px 14px;
-    border-radius: 11px;
-    margin-bottom: 7px;
-    font-size: 14px;
-    font-weight: bold;
-}
+    .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 24px;
+        scroll-margin-top: 25px;
+    }
 
+    .panel {
+        background: white;
+        border-radius: 28px;
+        padding: 26px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
 
-        .menu a.active,
-        .menu a:hover {
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: white;
-        }
+    .panel h2 {
+        margin-top: 0;
+    }
 
-        .main {
-            flex: 1;
-            padding: 30px;
-            min-width: 0;
-        }
+    .upload-area {
+        border: 2px dashed #bfdbfe;
+        background: #f8fbff;
+        border-radius: 22px;
+        padding: 30px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
 
-        .topbar {
-            display: flex;
-            align-items: center;
-            margin-bottom: 28px;
-        }
+    input[type="file"] {
+        width: 100%;
+        margin: 18px 0;
+    }
 
-        .person-heading {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+    button {
+        width: 100%;
+        border: none;
+        padding: 16px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+    }
 
-        .person-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #eef2ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 25px;
-        }
+    button:hover {
+        opacity: 0.92;
+    }
 
-        .person-heading h1 {
-            margin: 0;
-            font-size: 26px;
-        }
+    button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
 
+    .section-divider {
+        border: none;
+        border-top: 1px solid #e2e8f0;
+        margin: 28px 0;
+    }
+
+    /* KAYITLI SES SEÇİMİ */
+
+    .saved-audio-area {
+        margin-top: 25px;
+        padding: 22px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 22px;
+    }
+
+    .saved-audio-area h3 {
+        color: #1d4ed8;
+        margin-top: 0;
+    }
+
+    .saved-audio-area p {
+        color: #475569;
+        line-height: 1.6;
+        font-size: 14px;
+    }
+
+    .saved-audio-select {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        background: white;
+        font-size: 14px;
+        margin: 12px 0;
+        color: #172033;
+    }
+
+    .saved-audio-button {
+        background: linear-gradient(135deg, #2563eb, #4f46e5);
+        font-size: 15px;
+    }
+
+    .no-recordings {
+        color: #64748b;
+        background: white;
+        padding: 14px;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    /* TAHMİN SONUCU */
+
+    .result-box {
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        padding: 24px;
+        margin-top: 20px;
+    }
+
+    .prediction {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .word {
+        font-size: 34px;
+        font-weight: bold;
+        color: #4f46e5;
+    }
+
+    .confidence-circle {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 10px solid #7c3aed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        font-weight: bold;
+        color: #111827;
+    }
+
+    .suggestions {
+        margin-top: 24px;
+    }
+
+    .suggestion-item {
+        display: grid;
+        grid-template-columns: 40px 1fr 60px;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .rank {
+        background: #4f46e5;
+        color: white;
+        border-radius: 12px;
+        padding: 10px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .bar {
+        height: 9px;
+        background: #e5e7eb;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .bar-fill {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+
+    .audio-box {
+        margin-top: 20px;
+        background: #f8fafc;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .error {
+        margin-top: 20px;
+        background: #fee2e2;
+        color: #991b1b;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    /* KİŞİSEL NOT */
+
+    .word-note-card {
+        margin-top: 24px;
+        padding: 22px;
+        background: #f5f3ff;
+        border: 1px solid #ddd6fe;
+        border-radius: 20px;
+    }
+
+    .word-note-card h3 {
+        margin-top: 0;
+        color: #4338ca;
+    }
+
+    .word-note-card p {
+        color: #475569;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+    /* BAĞLAM ÖNERİLERİ */
+
+    .context-card {
+        margin-top: 20px;
+        padding: 22px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 20px;
+    }
+
+    .context-card h3 {
+        margin-top: 0;
+        color: #1d4ed8;
+    }
+
+    .context-card ul {
+        padding-left: 22px;
+        color: #334155;
+        line-height: 1.9;
+    }
+
+    .context-info {
+        display: block;
+        margin-top: 15px;
+        color: #64748b;
+        line-height: 1.6;
+        font-size: 13px;
+    }
+
+    /* MİKROFONLA SES KAYDI */
+
+    .record-area {
+        margin-top: 25px;
+        padding: 24px;
+        background: #f5f3ff;
+        border: 1px solid #ddd6fe;
+        border-radius: 22px;
+        text-align: center;
+    }
+
+    .record-area h3 {
+        color: #4338ca;
+        margin-top: 0;
+    }
+
+    .record-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+    }
+
+    .record-buttons button {
+        flex: 1;
+        font-size: 14px;
+        padding: 13px;
+    }
+
+    .start-btn {
+        background: linear-gradient(135deg, #16a34a, #15803d);
+    }
+
+    .stop-btn {
+        background: linear-gradient(135deg, #dc2626, #991b1b);
+    }
+
+    .record-status {
+        margin-top: 16px;
+        color: #475569;
+        font-size: 14px;
+    }
+
+    .record-preview {
+        margin-top: 18px;
+        display: none;
+    }
+
+    .record-preview audio {
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .delete-btn {
+        margin-top: 12px;
+        background: #64748b;
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .save-audio-btn {
+        margin-top: 12px;
+        background: linear-gradient(135deg, #0f766e, #0d9488);
+        font-size: 14px;
+        padding: 13px;
+    }
+
+    .predict-audio-btn {
+        margin-top: 12px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        font-size: 15px;
+        padding: 14px;
+    }
+
+    /* MOBİL UYUMLULUK */
+
+    @media (max-width: 900px) {
         .content-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.15fr;
-            gap: 24px;
-            scroll-margin-top: 25px;
-        }
-
-        .panel {
-            background: white;
-            border-radius: 28px;
-            padding: 26px;
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-        }
-
-        .panel h2 {
-            margin-top: 0;
-        }
-
-        .upload-area {
-            border: 2px dashed #bfdbfe;
-            background: #f8fbff;
-            border-radius: 22px;
-            padding: 30px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        input[type="file"] {
-            width: 100%;
-            margin: 18px 0;
-        }
-
-        button {
-            width: 100%;
-            border: none;
-            padding: 16px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: white;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            opacity: 0.92;
-        }
-
-        .result-box {
-            border: 1px solid #e2e8f0;
-            border-radius: 22px;
-            padding: 24px;
-            margin-top: 20px;
+            grid-template-columns: 1fr;
         }
 
         .prediction {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .word {
-            font-size: 34px;
-            font-weight: bold;
-            color: #4f46e5;
-        }
-
-        .confidence-circle {
-            width: 110px;
-            height: 110px;
-            border-radius: 50%;
-            border: 10px solid #7c3aed;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             flex-direction: column;
-            font-weight: bold;
-            color: #111827;
+            gap: 20px;
         }
 
-        .suggestions {
-            margin-top: 24px;
+        .topbar {
+            margin-bottom: 22px;
         }
 
-        .suggestion-item {
-            display: grid;
-            grid-template-columns: 40px 1fr 60px;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
+        .person-heading h1 {
+            font-size: 23px;
         }
+    }
 
-        .rank {
-            background: #4f46e5;
-            color: white;
-            border-radius: 12px;
-            padding: 10px;
-            text-align: center;
-            font-weight: bold;
+    @media (max-width: 480px) {
+        .panel {
+            padding: 20px;
+            border-radius: 22px;
         }
-
-        .bar {
-            height: 9px;
-            background: #e5e7eb;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .bar-fill {
-            display: block;
-            height: 100%;
-            width: 0;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-        }
-
-        .audio-box {
-            margin-top: 20px;
-            background: #f8fafc;
-            padding: 16px;
-            border-radius: 16px;
-        }
-
-        .error {
-            margin-top: 20px;
-            background: #fee2e2;
-            color: #991b1b;
-            padding: 16px;
-            border-radius: 16px;
-        }
-
-        /* KİŞİSEL NOT */
-
-        .word-note-card {
-            margin-top: 24px;
-            padding: 22px;
-            background: #f5f3ff;
-            border: 1px solid #ddd6fe;
-            border-radius: 20px;
-        }
-
-        .word-note-card h3 {
-            margin-top: 0;
-            color: #4338ca;
-        }
-
-        .word-note-card p {
-            color: #475569;
-            line-height: 1.6;
-            margin-bottom: 0;
-        }
-
-        /* BAĞLAM ÖNERİLERİ */
-
-        .context-card {
-            margin-top: 20px;
-            padding: 22px;
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            border-radius: 20px;
-        }
-
-        .context-card h3 {
-            margin-top: 0;
-            color: #1d4ed8;
-        }
-
-        .context-card ul {
-            padding-left: 22px;
-            color: #334155;
-            line-height: 1.9;
-        }
-
-        .context-info {
-            display: block;
-            margin-top: 15px;
-            color: #64748b;
-            line-height: 1.6;
-            font-size: 13px;
-        }
-
-        /* MİKROFONLA SES KAYDI */
 
         .record-area {
-            margin-top: 25px;
-            padding: 24px;
-            background: #f5f3ff;
-            border: 1px solid #ddd6fe;
-            border-radius: 22px;
-            text-align: center;
-        }
-
-        .record-area h3 {
-            color: #4338ca;
-            margin-top: 0;
+            padding: 18px;
         }
 
         .record-buttons {
-            display: flex;
-            gap: 12px;
-            margin-top: 18px;
+            flex-direction: column;
         }
 
-        .record-buttons button {
-            flex: 1;
-            font-size: 14px;
-            padding: 13px;
+        .suggestion-item {
+            grid-template-columns: 34px 1fr 55px;
+            gap: 8px;
+            font-size: 13px;
         }
 
-        .start-btn {
-            background: linear-gradient(135deg, #16a34a, #15803d);
+        .word {
+            font-size: 29px;
         }
+    }
+</style>
+{% endblock %}
 
-        .stop-btn {
-            background: linear-gradient(135deg, #dc2626, #991b1b);
-        }
 
-        .stop-btn:disabled,
-        .start-btn:disabled,
-        .delete-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
+{% block content %}
 
-        .record-status {
-            margin-top: 16px;
-            color: #475569;
-            font-size: 14px;
-        }
+<div class="topbar">
+    <div class="person-heading">
+        <div class="person-icon">👤</div>
+        <h1>{{ profile.ad_soyad }}</h1>
+    </div>
+</div>
 
-        .record-preview {
-            margin-top: 18px;
-            display: none;
-        }
+<div class="content-grid" id="tahmin-sistemi">
 
-        .record-preview audio {
-            width: 100%;
-            margin-top: 12px;
-        }
+    <!-- SOL PANEL -->
 
-        .delete-btn {
-            margin-top: 12px;
-            background: #64748b;
-            font-size: 14px;
-            padding: 12px;
-        }
+    <section class="panel">
 
-        /* MOBİL UYUMLULUK */
+        <h2>Ses Kaydı Yükle</h2>
+        <p>Desteklenen formatlar: WAV, MP3, M4A</p>
 
-        @media (max-width: 900px) {
-            .layout {
-                flex-direction: column;
-            }
+        <!-- BİLGİSAYARDAN SES YÜKLEME -->
 
-            .sidebar {
-                width: 100%;
-                padding: 22px;
-            }
+        <form method="POST" enctype="multipart/form-data">
 
-            .logo {
-                margin-bottom: 20px;
-            }
+            <div class="upload-area">
+                <p>Ses dosyanızı seçin</p>
 
-            .content-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .prediction {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .main {
-                padding: 20px;
-            }
-
-            .topbar {
-                margin-bottom: 22px;
-            }
-
-            .person-heading h1 {
-                font-size: 23px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .main {
-                padding: 14px;
-            }
-
-            .sidebar {
-                padding: 20px 16px;
-            }
-
-            .panel {
-                padding: 20px;
-                border-radius: 22px;
-            }
-
-            .record-area {
-                padding: 18px;
-            }
-
-            .record-buttons {
-                flex-direction: column;
-            }
-
-            .suggestion-item {
-                grid-template-columns: 34px 1fr 55px;
-                gap: 8px;
-                font-size: 13px;
-            }
-
-            .word {
-                font-size: 29px;
-            }
-        }
-
-    </style>
-</head>
-
-<body>
-<div class="layout">
-
-    <aside class="sidebar">
-
-        <div class="logo">
-            Otizmli Birey<br>
-            İletişim Asistanı
-        </div>
-
-        <div class="menu">
-            <a href="/" class="active">Ana Sayfa</a>
-            <a href="/profile">Profil Bilgileri</a>
-            <a href="#tahmin-sistemi">Tahmin Sistemi</a>
-            <a href="/about">Hakkında</a>
-        </div>
-
-    </aside>
-
-    <main class="main">
-
-        <!-- ÜST ALAN -->
-
-        <div class="topbar">
-            <div class="person-heading">
-                <div class="person-icon">👤</div>
-                <h1>{{ profile.ad_soyad }}</h1>
+                <input
+                    type="file"
+                    name="audio_file"
+                    accept=".wav,.m4a,.mp3"
+                    required
+                >
             </div>
+
+            <button type="submit">
+                {{ profile.ad_soyad }} Ne Demek İstiyor?
+            </button>
+
+        </form>
+
+        <hr class="section-divider">
+
+        <!-- KAYDEDİLMİŞ SESLERDEN SEÇME -->
+
+        <div class="saved-audio-area">
+
+            <h3>Kaydedilen Seslerden Seç</h3>
+
+            <p>
+                Daha önce kaydettiğiniz bir ses dosyasını seçerek
+                yeniden tahmin yapabilirsiniz.
+            </p>
+
+            {% if saved_recordings %}
+
+            <form method="POST" action="/">
+
+                <select
+                    name="saved_audio_file"
+                    class="saved-audio-select"
+                    required
+                >
+                    <option value="">Bir ses kaydı seçin</option>
+
+                    {% for recording in saved_recordings %}
+                    <option value="{{ recording.filename }}">
+                        {{ recording.name }} - {{ recording.date }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit" class="saved-audio-button">
+                    Seçilen Sesle Tahmin Yap
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <div class="no-recordings">
+                Henüz kaydedilmiş bir ses bulunmuyor.
+                Önce mikrofonla bir ses kaydedebilir veya
+                ses dosyasını kaydedilen sesler sayfasına ekleyebilirsiniz.
+            </div>
+
+            {% endif %}
+
+            <p style="margin-bottom:0;">
+                <a href="/saved-recordings">
+                    Tüm kaydedilmiş sesleri görüntüle
+                </a>
+            </p>
+
         </div>
 
-        <!-- SES YÜKLEME VE TAHMİN -->
+        <hr class="section-divider">
 
-        <div class="content-grid" id="tahmin-sistemi">
+        <!-- MİKROFONLA SES KAYDI -->
 
-            <section class="panel">
+        <div class="record-area">
 
-                <h2>Ses Kaydı Yükle</h2>
-                <p>Desteklenen formatlar: WAV, MP3, M4A</p>
+            <h3>Veya Ses Kaydedin</h3>
 
-                <form method="POST" enctype="multipart/form-data">
+            <p>
+                Mikrofonunuzu kullanarak doğrudan ses kaydı oluşturabilirsiniz.
+            </p>
 
-                    <div class="upload-area">
-                        <p>Ses dosyanızı seçin</p>
+            <div class="record-buttons">
 
-                        <input
-                            type="file"
-                            name="audio_file"
-                            accept=".wav,.m4a,.mp3"
-                            required
-                        >
+                <button
+                    type="button"
+                    id="startRecord"
+                    class="start-btn"
+                >
+                    ● Kaydı Başlat
+                </button>
+
+                <button
+                    type="button"
+                    id="stopRecord"
+                    class="stop-btn"
+                    disabled
+                >
+                    ■ Kaydı Durdur
+                </button>
+
+            </div>
+
+            <div class="record-status" id="recordStatus">
+                Henüz kayıt yapılmadı.
+            </div>
+
+            <div class="record-preview" id="recordPreview">
+
+                <b>Kaydedilen Ses</b>
+
+                <audio id="recordedAudio" controls></audio>
+
+                <div style="margin-top:18px; text-align:left;">
+
+                    <label for="recordingName" style="font-weight:bold;">
+                        Bu kayda bir isim ver
+                    </label>
+
+                    <input
+                        type="text"
+                        id="recordingName"
+                        placeholder="Örn: Dursun - yemek istemiyor"
+                        maxlength="100"
+                        style="
+                            width:100%;
+                            padding:13px;
+                            margin-top:10px;
+                            border:1px solid #cbd5e1;
+                            border-radius:12px;
+                            font-size:14px;
+                        "
+                    >
+
+                    <small style="color:#64748b;">
+                        Kaydettiğiniz sesi daha sonra bu isimle bulabilirsiniz.
+                    </small>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="deleteRecord"
+                    class="delete-btn"
+                >
+                    Kaydı Sil
+                </button>
+
+                <button
+                    type="button"
+                    id="saveRecord"
+                    class="save-audio-btn"
+                >
+                    Bu Sesi İleride İncelemek İçin Kaydet
+                </button>
+
+                <button
+                    type="button"
+                    id="predictRecord"
+                    class="predict-audio-btn"
+                >
+                    Bu Sesle Tahmin Yap
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SAĞ PANEL: TAHMİN SONUCU -->
+
+    <section class="panel">
+
+        <h2>Tahmin Sonucu</h2>
+
+        {% if prediction %}
+
+        <div class="result-box">
+
+            <div class="prediction">
+
+                <div>
+                    <div class="label">Tahmin Edilen Kelime</div>
+                    <div class="word">{{ prediction }}</div>
+                </div>
+
+                <div class="confidence-circle">
+                    %{{ confidence }}
+                    <small>Güven</small>
+                </div>
+
+            </div>
+
+            <!-- ALTERNATİF ÖNERİLER -->
+
+            {% if suggestions %}
+
+            <div class="suggestions">
+
+                <h3>Alternatif Öneriler</h3>
+
+                {% for item in suggestions %}
+
+                <div class="suggestion-item">
+
+                    <div class="rank">{{ loop.index }}</div>
+
+                    <div>
+                        <b>{{ item.word }}</b>
+
+                        <div class="bar">
+                            <span
+                                class="bar-fill"
+                                data-score="{{ item.score }}"
+                            ></span>
+                        </div>
                     </div>
 
-                    <button type="submit">
-                        {{ profile.ad_soyad }} Ne Demek İstiyor?
-                    </button>
+                    <div>%{{ item.score }}</div>
 
-                </form>
+                </div>
 
-                <!-- MİKROFONLA SES KAYDI -->
+                {% endfor %}
 
-                <div class="record-area">
+            </div>
 
-                    <h3>Veya Ses Kaydedin</h3>
+            {% endif %}
+
+            <!-- SES KAYDI -->
+
+            {% if audio_file %}
+
+            <div class="audio-box">
+
+                <b>Yüklenen Ses Kaydı</b>
+
+                <audio controls style="width:100%; margin-top:10px;">
+                    <source src="{{ url_for('saved_recording', filename=audio_file) }}">
+                    Tarayıcınız ses oynatmayı desteklemiyor.
+                </audio>
+
+            </div>
+
+            {% endif %}
+
+            <!-- KİŞİSEL NOT VE BAĞLAM ÖNERİLERİ -->
+
+            {% if prediction != "Tanımlanamadı" %}
+
+                {% if personal_note %}
+
+                <div class="word-note-card">
+
+                    <h3>Kelimeye Özel Kişisel Not</h3>
+
+                    <p>{{ personal_note }}</p>
+
+                </div>
+
+                {% endif %}
+
+                {% if context_suggestions %}
+
+                <div class="context-card">
+
+                    <h3>Olası Anlamlar ve Bağlam Önerileri</h3>
 
                     <p>
-                        Mikrofonunuzu kullanarak doğrudan ses kaydı oluşturabilirsiniz.
+                        <b>{{ prediction }}</b> kelimesi aşağıdaki
+                        durumlardan biriyle ilişkili olabilir:
                     </p>
 
-                    <div class="record-buttons">
-
-                        <button
-                            type="button"
-                            id="startRecord"
-                            class="start-btn"
-                        >
-                            ● Kaydı Başlat
-                        </button>
-
-                        <button
-                            type="button"
-                            id="stopRecord"
-                            class="stop-btn"
-                            disabled
-                        >
-                            ■ Kaydı Durdur
-                        </button>
-
-                    </div>
-
-                    <div class="record-status" id="recordStatus">
-                        Henüz kayıt yapılmadı.
-                    </div>
-
-                    <div class="record-preview" id="recordPreview">
-
-                        <b>Kaydedilen Ses</b>
-
-                        <audio id="recordedAudio" controls></audio>
-
-                        <button
-                            type="button"
-                            id="deleteRecord"
-                            class="delete-btn"
-                        >
-                            Kaydı Sil
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- TAHMİN SONUCU -->
-
-            <section class="panel">
-
-                <h2>Tahmin Sonucu</h2>
-
-                {% if prediction %}
-
-                <div class="result-box">
-
-                    <div class="prediction">
-
-                        <div>
-                            <div class="label">Tahmin Edilen Kelime</div>
-                            <div class="word">{{ prediction }}</div>
-                        </div>
-
-                        <div class="confidence-circle">
-                            %{{ confidence }}
-                            <small>Güven</small>
-                        </div>
-
-                    </div>
-
-                    <!-- ALTERNATİF ÖNERİLER -->
-
-                    {% if suggestions %}
-
-                    <div class="suggestions">
-
-                        <h3>Alternatif Öneriler</h3>
-
-                        {% for item in suggestions %}
-
-                        <div class="suggestion-item">
-
-                            <div class="rank">{{ loop.index }}</div>
-
-                            <div>
-                                <b>{{ item.word }}</b>
-
-                                <div class="bar">
-                                    <span
-                                        class="bar-fill"
-                                        data-score="{{ item.score }}"
-                                    ></span>
-                                </div>
-                            </div>
-
-                            <div>%{{ item.score }}</div>
-
-                        </div>
-
+                    <ul>
+                        {% for suggestion in context_suggestions %}
+                        <li>{{ suggestion }}</li>
                         {% endfor %}
+                    </ul>
 
-                    </div>
+                    <small class="context-info">
+                        Bu öneriler kesin anlam taşımaz.
+                        Bireyin o anki davranışı ve bakım verenin
+                        gözlemleriyle birlikte değerlendirilmelidir.
+                    </small>
 
-                    {% endif %}
-
-                    <!-- SES KAYDI -->
-
-                    {% if audio_file %}
-
-                    <div class="audio-box">
-
-                        <b>Yüklenen Ses Kaydı</b>
-
-                        <audio controls style="width:100%; margin-top:10px;">
-                            <source src="{{ url_for('uploaded_file', filename=audio_file) }}">
-                            Tarayıcınız ses oynatmayı desteklemiyor.
-                        </audio>
-
-                    </div>
-
-                    {% endif %}
-
-                    <!-- KİŞİSEL NOT VE BAĞLAM ÖNERİLERİ -->
-
-                    {% if prediction != "Tanımlanamadı" %}
-
-                        {% if personal_note %}
-
-                        <div class="word-note-card">
-
-                            <h3>Kelimeye Özel Kişisel Not</h3>
-
-                            <p>{{ personal_note }}</p>
-
-                        </div>
-
-                        {% endif %}
-
-                        {% if context_suggestions %}
-
-                        <div class="context-card">
-
-                            <h3>Olası Anlamlar ve Bağlam Önerileri</h3>
-
-                            <p>
-                                <b>{{ prediction }}</b> kelimesi aşağıdaki
-                                durumlardan biriyle ilişkili olabilir:
-                            </p>
-
-                            <ul>
-
-                                {% for suggestion in context_suggestions %}
-
-                                <li>{{ suggestion }}</li>
-
-                                {% endfor %}
-
-                            </ul>
-
-                            <small class="context-info">
-                                Bu öneriler kesin anlam taşımaz.
-                                Bireyin o anki davranışı ve bakım verenin
-                                gözlemleriyle birlikte değerlendirilmelidir.
-                            </small>
-
-                        </div>
-
-                        {% endif %}
-
-                    {% endif %}
-
-                </div>
-
-                {% else %}
-
-                <p>Henüz tahmin yapılmadı.</p>
-
-                {% endif %}
-
-                {% if error %}
-
-                <div class="error">
-                    {{ error }}
                 </div>
 
                 {% endif %}
 
-            </section>
+            {% endif %}
 
         </div>
 
-        <div style="text-align:center; color:#94a3b8; margin-top:26px;">
-            Kişiye özel konuşma tanıma prototipi
+        {% else %}
+
+        <p>Henüz tahmin yapılmadı.</p>
+
+        {% endif %}
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
         </div>
 
-    </main>
+        {% endif %}
+
+    </section>
 
 </div>
+
+{% endblock %}
+
+
+{% block extra_js %}
 
 <script>
     document.querySelectorAll(".bar-fill").forEach(function (bar) {
@@ -688,15 +746,41 @@ let mediaRecorder;
 let audioChunks = [];
 let audioStream;
 let audioUrl = null;
+let recordedBlob = null;
+let savedAudioFilename = null;
 
 const startButton = document.getElementById("startRecord");
 const stopButton = document.getElementById("stopRecord");
 const deleteButton = document.getElementById("deleteRecord");
+const saveButton = document.getElementById("saveRecord");
+const predictButton = document.getElementById("predictRecord");
 
 const statusText = document.getElementById("recordStatus");
 const preview = document.getElementById("recordPreview");
 const recordedAudio = document.getElementById("recordedAudio");
+const recordingNameInput = document.getElementById("recordingName");
 
+
+/* KAYIT FORMATINI BELİRLE */
+
+function getRecordingExtension() {
+
+    if (!recordedBlob || !recordedBlob.type) {
+        return "webm";
+    }
+
+    const mimeType = recordedBlob.type.toLowerCase();
+
+    if (mimeType.includes("ogg")) return "ogg";
+    if (mimeType.includes("mp4")) return "m4a";
+    if (mimeType.includes("mpeg") || mimeType.includes("mp3")) return "mp3";
+    if (mimeType.includes("wav")) return "wav";
+
+    return "webm";
+}
+
+
+/* KAYDI BAŞLAT */
 
 startButton.addEventListener("click", async function () {
 
@@ -723,16 +807,27 @@ startButton.addEventListener("click", async function () {
             : new MediaRecorder(audioStream);
 
         audioChunks = [];
+        recordedBlob = null;
+        savedAudioFilename = null;
+        recordingNameInput.value = "";
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Bu Sesi İleride İncelemek İçin Kaydet";
 
         mediaRecorder.ondataavailable = function (event) {
+
             if (event.data.size > 0) {
                 audioChunks.push(event.data);
             }
+
         };
+
+
+        /* KAYIT TAMAMLANDIĞINDA */
 
         mediaRecorder.onstop = function () {
 
-            const audioBlob = new Blob(audioChunks, {
+            recordedBlob = new Blob(audioChunks, {
                 type: mediaRecorder.mimeType
             });
 
@@ -740,20 +835,22 @@ startButton.addEventListener("click", async function () {
                 URL.revokeObjectURL(audioUrl);
             }
 
-            audioUrl = URL.createObjectURL(audioBlob);
+            audioUrl = URL.createObjectURL(recordedBlob);
 
             recordedAudio.src = audioUrl;
 
             preview.style.display = "block";
 
             statusText.textContent =
-                "Kayıt tamamlandı. Sesinizi dinleyebilirsiniz.";
+                "Kayıt tamamlandı. Sesinizi dinleyebilir, kaydedebilir veya tahmin yapabilirsiniz.";
 
             audioStream.getTracks().forEach(track => track.stop());
 
             startButton.disabled = false;
             stopButton.disabled = true;
+
         };
+
 
         mediaRecorder.start();
 
@@ -775,10 +872,13 @@ startButton.addEventListener("click", async function () {
 
         startButton.disabled = false;
         stopButton.disabled = true;
+
     }
 
 });
 
+
+/* KAYDI DURDUR */
 
 stopButton.addEventListener("click", function () {
 
@@ -788,6 +888,8 @@ stopButton.addEventListener("click", function () {
 
 });
 
+
+/* KAYDI ÖNİZLEMEDEN SİL */
 
 deleteButton.addEventListener("click", function () {
 
@@ -800,16 +902,168 @@ deleteButton.addEventListener("click", function () {
     recordedAudio.load();
 
     audioChunks = [];
+    recordedBlob = null;
+    savedAudioFilename = null;
 
     preview.style.display = "none";
 
-    statusText.textContent = "Kayıt silindi.";
+    statusText.textContent = "Kayıt önizlemeden silindi.";
+
+    saveButton.disabled = false;
+    saveButton.textContent = "Bu Sesi İleride İncelemek İçin Kaydet";
 
     startButton.disabled = false;
     stopButton.disabled = true;
+    recordingNameInput.value = "";
 
 });
 
+
+/* SESİ İSİMLE BİRLİKTE KALICI OLARAK KAYDET */
+
+saveButton.addEventListener("click", async function () {
+
+    if (!recordedBlob) {
+
+        statusText.textContent = "Önce ses kaydı yapmalısınız.";
+        return;
+    }
+
+    if (savedAudioFilename) {
+
+        statusText.textContent = "Bu ses zaten kalıcı olarak kaydedildi.";
+        return;
+    }
+
+    const recordingName = recordingNameInput.value.trim();
+
+    if (!recordingName) {
+
+        statusText.textContent = "Lütfen önce ses kaydına bir isim verin.";
+        recordingNameInput.focus();
+        return;
+    }
+
+    const formData = new FormData();
+
+    const extension = getRecordingExtension();
+
+    formData.append(
+        "audio_file",
+        recordedBlob,
+        "microphone-recording." + extension
+    );
+
+    formData.append(
+        "recording_name",
+        recordingName
+    );
+
+    saveButton.disabled = true;
+
+    statusText.textContent = "Ses kaydediliyor...";
+
+    try {
+
+        const response = await fetch("/save-recording", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Ses kaydedilemedi.");
+        }
+
+        savedAudioFilename = result.filename;
+
+        saveButton.textContent = "✓ Ses Kaydedildi";
+
+        statusText.textContent =
+            '"' + result.name + '" isimli ses başarıyla kaydedildi.';
+
+    } catch (error) {
+
+        saveButton.disabled = false;
+
+        statusText.textContent =
+            "Kayıt hatası: " + error.message;
+
+    }
+
+});
+
+
+/* MİKROFON KAYDIYLA TAHMİN YAP */
+
+predictButton.addEventListener("click", async function () {
+
+    if (!recordedBlob) {
+
+        statusText.textContent = "Önce ses kaydı yapmalısınız.";
+        return;
+    }
+
+    const formData = new FormData();
+
+    if (savedAudioFilename) {
+
+        formData.append(
+            "saved_audio_file",
+            savedAudioFilename
+        );
+
+    } else {
+
+        const extension = getRecordingExtension();
+
+        formData.append(
+            "audio_file",
+            recordedBlob,
+            "microphone-recording." + extension
+        );
+
+    }
+
+    predictButton.disabled = true;
+    saveButton.disabled = true;
+
+    statusText.textContent = "Ses analiz ediliyor...";
+
+    try {
+
+        const response = await fetch("/", {
+            method: "POST",
+            body: formData
+        });
+
+        const html = await response.text();
+
+        if (!response.ok) {
+            throw new Error("Ses tahmin için gönderilemedi.");
+        }
+
+        document.open();
+        document.write(html);
+        document.close();
+
+    } catch (error) {
+
+        predictButton.disabled = false;
+        saveButton.disabled = false;
+
+        statusText.textContent =
+            "Tahmin hatası: " + error.message;
+
+        console.error(error);
+
+    }
+
+});
+
+
+/* SAYFADAN AYRILIRKEN TEMİZLİK */
 
 window.addEventListener("beforeunload", function () {
 
@@ -822,7 +1076,7 @@ window.addEventListener("beforeunload", function () {
     }
 
 });
+
 </script>
 
-</body>
-</html>
+{% endblock %}

@@ -6,3 +6,17 @@ __pycache__/
 profile.json
 uploads/
 *.bak
+
+saved_recordings/
+history.json
+profile.json
+word_data.json
+*.wav
+pending_recordings/
+saved_recordings/
+uploads/
+recordings.json
+speech_model_w2v.pkl
+label_encoder_w2v.pkl
+train_w2v.py
+train_model_eski.py

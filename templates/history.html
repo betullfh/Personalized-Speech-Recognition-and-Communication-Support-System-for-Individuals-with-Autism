@@ -1,0 +1,178 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tahmin Geçmişi{% endblock %}
+
+{% block extra_css %}
+<style>
+    .container {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        margin: 0;
+        color: #172033;
+    }
+
+    .record {
+        background: white;
+        padding: 22px;
+        margin-bottom: 16px;
+        border-radius: 18px;
+        box-shadow: 0 8px 24px rgba(15,23,42,.06);
+    }
+
+    .record-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .word {
+        font-size: 25px;
+        font-weight: bold;
+        color: #4f46e5;
+    }
+
+    .date {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    .confidence {
+        margin-top: 12px;
+        color: #475569;
+    }
+
+    audio {
+        width: 100%;
+        margin-top: 16px;
+    }
+
+    .empty {
+        background: white;
+        padding: 35px;
+        text-align: center;
+        border-radius: 18px;
+        color: #64748b;
+    }
+
+    .alternative-title {
+        margin-bottom: 8px;
+    }
+
+    .alternative {
+        color: #475569;
+        font-size: 14px;
+    }
+
+    .no-audio {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    @media(max-width: 600px) {
+        .header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .container {
+            padding: 12px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="container">
+
+    <div class="header">
+        <h1>Tahmin Geçmişi</h1>
+    </div>
+
+    {% if history %}
+
+        {% for item in history %}
+
+        <div class="record">
+
+            <div class="record-top">
+
+                <div class="word">
+                    {{ item.prediction }}
+                </div>
+
+                <div class="date">
+                    {{ item.date }} - {{ item.time }}
+                </div>
+
+            </div>
+
+            <div class="confidence">
+                Güven oranı: %{{ item.confidence if item.confidence is not none else "-" }}
+            </div>
+
+            {% if item.suggestions %}
+
+                <p class="alternative-title">
+                    <b>Alternatif tahminler:</b>
+                </p>
+
+                {% for suggestion in item.suggestions %}
+
+                    <span class="alternative">
+                        {{ suggestion.word }} (%{{ suggestion.score }})
+                    </span>
+
+                    {% if not loop.last %}
+                        ·
+                    {% endif %}
+
+                {% endfor %}
+
+            {% endif %}
+
+            {% if item.audio_file %}
+
+                <audio controls>
+                    <source src="{{ url_for('saved_recording', filename=item.audio_file) }}">
+                    Tarayıcınız ses oynatmayı desteklemiyor.
+                </audio>
+
+            {% else %}
+
+                <p class="no-audio">
+                    Ses kaydı saklanmadı.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            Henüz kaydedilmiş bir tahmin bulunmuyor.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

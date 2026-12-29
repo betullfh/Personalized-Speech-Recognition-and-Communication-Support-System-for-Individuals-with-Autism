@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Otizmli Birey İletişim Asistanı{% endblock %}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            min-width: 230px;
+            background: linear-gradient(180deg, #0f172a, #111827);
+            color: white;
+            padding: 24px 18px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .menu a {
+            display: block;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 11px 14px;
+            border-radius: 11px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .menu a.active,
+        .menu a:hover {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 22px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main {
+                padding: 14px;
+            }
+
+            .sidebar {
+                padding: 20px 16px;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            Otizmli Birey<br>
+            İletişim Asistanı
+        </div>
+
+        <nav class="menu">
+
+            <a href="/" class="{% if active_page == 'home' %}active{% endif %}">
+                Ana Sayfa
+            </a>
+
+            <a href="/profile" class="{% if active_page == 'profile' %}active{% endif %}">
+                Profil Bilgileri
+            </a>
+
+            <a href="/#tahmin-sistemi">
+                Tahmin Sistemi
+            </a>
+
+            <a href="/history" class="{% if active_page == 'history' %}active{% endif %}">
+                Tahmin Geçmişi
+            </a>
+
+            <a href="/saved-recordings" class="{% if active_page == 'recordings' %}active{% endif %}">
+                Kaydedilen Sesler
+            </a>
+
+            <a href="/about" class="{% if active_page == 'about' %}active{% endif %}">
+                Hakkında
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="main">
+
+        {% block content %}{% endblock %}
+
+        <div style="text-align:center; color:#94a3b8; margin-top:26px;">
+            Kişiye özel konuşma tanıma prototipi
+        </div>
+
+    </main>
+
+</div>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>
