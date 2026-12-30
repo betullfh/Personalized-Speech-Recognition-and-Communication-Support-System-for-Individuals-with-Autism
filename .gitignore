@@ -18,5 +18,4 @@ uploads/
 recordings.json
 speech_model_w2v.pkl
 label_encoder_w2v.pkl
-train_w2v.py
-train_model_eski.py
+train_model_eski.pygit status

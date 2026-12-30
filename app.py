@@ -4,6 +4,7 @@ import json
 import numpy as np
 import librosa
 import joblib
+from train_w2v import embedding
 
 from datetime import datetime
 from flask import (
@@ -38,8 +39,8 @@ RECORDING_METADATA_FILE = "recordings.json"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(RECORDINGS_FOLDER, exist_ok=True)
 
-model = joblib.load("speech_model.pkl")
-label_encoder = joblib.load("label_encoder.pkl")
+model = joblib.load("speech_model_w2v.pkl")
+label_encoder = joblib.load("label_encoder_w2v.pkl")
 
 
 # -----------------------------
@@ -229,32 +230,7 @@ def save_history(history):
 # -----------------------------
 
 def extract_features(file_path):
-
-    audio, sr = librosa.load(
-        file_path,
-        sr=SAMPLE_RATE,
-        mono=True
-    )
-
-    mfcc = librosa.feature.mfcc(
-        y=audio,
-        sr=sr,
-        n_mfcc=N_MFCC
-    )
-
-    delta = librosa.feature.delta(mfcc)
-    delta2 = librosa.feature.delta(mfcc, order=2)
-
-    features = np.concatenate([
-        np.mean(mfcc, axis=1),
-        np.std(mfcc, axis=1),
-        np.mean(delta, axis=1),
-        np.std(delta, axis=1),
-        np.mean(delta2, axis=1),
-        np.std(delta2, axis=1),
-    ])
-
-    return features
+    return embedding(file_path)
 
 
 # -----------------------------
@@ -411,6 +387,7 @@ def index():
 
         except Exception as e:
 
+            
             error = f"Ses dosyası işlenirken hata oluştu: {e}"
 
         finally:
@@ -708,12 +685,4 @@ def history_page():
 
 if __name__ == "__main__":
 
-    app.run(
-
-        host="0.0.0.0",
-
-        port=5001,
-
-        debug=True
-
-    )
+    app.run(host="127.0.0.1", port=5001, debug=False)
